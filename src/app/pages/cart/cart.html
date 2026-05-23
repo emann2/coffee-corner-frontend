@@ -1,0 +1,106 @@
+<div class="cart-page">
+
+  <div class="cart-container">
+
+    <!-- HEADER -->
+    <div class="cart-header">
+      <div>
+        <p class="cart-label">YOUR ORDER</p>
+        <h1>Your Cart</h1>
+      </div>
+
+      <div class="header-actions">
+        <button class="orders-tracker-btn" routerLink="/order-tracking">
+          <span class="btn-icon">📦</span>
+          <span>My Orders</span>
+        </button>
+
+        <button class="clear-btn" (click)="clearCart()">
+          Clear Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- EMPTY -->
+    @if (cartItems().items.length === 0) {
+      <div class="empty-cart">
+        <div class="empty-icon">☕</div>
+        <h2>Your cart is empty</h2>
+        <p>Add something delicious from our menu.</p>
+        <a routerLink="/menu" class="shop-btn">
+          Explore Menu
+        </a>
+      </div>
+    }
+
+    <!-- ITEMS -->
+    @if (cartItems().items.length > 0) {
+
+      <div class="cart-grid">
+
+        <!-- LEFT -->
+        <div class="cart-items">
+
+          @for (item of cartItems().items; track cartSvc.getProductId(item)) {
+
+            <div class="cart-item">
+
+              <img
+                [src]="asProduct(item.product).imgURL"
+                class="cart-img"
+                [alt]="asProduct(item.product).name"
+              />
+
+              <div class="cart-info">
+                <h3>{{ asProduct(item.product).name }}</h3>
+                <p>{{ asProduct(item.product).description }}</p>
+                <span class="price">EGP {{ item.price }}</span>
+              </div>
+
+              <div class="cart-actions">
+
+                <div class="qty-box">
+                  <button (click)="decrease(item)">-</button>
+                  <span>{{ item.quantity }}</span>
+                  <button (click)="increase(item)">+</button>
+                </div>
+
+                <button class="remove-btn" (click)="remove(item)">
+                  Remove
+                </button>
+
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="summary-card">
+
+          <h3>Order Summary</h3>
+
+          <div class="summary-row">
+            <span>Items</span>
+            <span>{{ cartItems().items.length }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Total</span>
+            <strong>EGP {{ total() }}</strong>
+          </div>
+
+          <button class="checkout-btn" routerLink="/payment">
+            Proceed to Checkout
+          </button>
+
+        </div>
+
+      </div>
+    }
+
+  </div>
+
+</div>

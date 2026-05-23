@@ -1,0 +1,206 @@
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span>☕</span>
+      <p>Admin Panel</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button
+        class="nav-item"
+        [class.active]="activeTab() === 'products'"
+        (click)="setTab('products')"
+      >
+        🛍️ Products
+      </button>
+
+      <button
+        class="nav-item"
+        [class.active]="activeTab() === 'orders'"
+        (click)="setTab('orders')"
+      >
+        📦 Orders
+      </button>
+
+      <button
+        class="nav-item"
+        [class.active]="activeTab() === 'users'"
+        (click)="setTab('users')"
+      >
+        👥 Users
+      </button>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      🚪 Logout
+    </button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ── PRODUCTS ── -->
+    @if (activeTab() === 'products') {
+      <div class="section">
+
+        <div class="section-header">
+          <h2>Products</h2>
+          <button class="btn-add" (click)="showAddForm.set(!showAddForm())">
+            + Add Product
+          </button>
+        </div>
+
+        <!-- ADD FORM -->
+        @if (showAddForm()) {
+          <div class="form-card">
+            <h3>New Product</h3>
+            <div class="form-grid">
+              <input [(ngModel)]="newProduct.name"        placeholder="Name" />
+              <input [(ngModel)]="newProduct.price"       placeholder="Price" type="number" />
+              <input [(ngModel)]="newProduct.category"    placeholder="Category" />
+              <input [(ngModel)]="newProduct.imgURL"      placeholder="Image URL" />
+              <textarea [(ngModel)]="newProduct.description" placeholder="Description"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn-save"   (click)="submitAddProduct()">Save</button>
+              <button class="btn-cancel" (click)="showAddForm.set(false)">Cancel</button>
+            </div>
+          </div>
+        }
+
+        <!-- EDIT FORM -->
+        @if (editingProduct()) {
+          <div class="form-card">
+            <h3>Edit Product</h3>
+            <div class="form-grid">
+              <input [(ngModel)]="editingProduct().name"        placeholder="Name" />
+              <input [(ngModel)]="editingProduct().price"       placeholder="Price" type="number" />
+              <input [(ngModel)]="editingProduct().category"    placeholder="Category" />
+              <input [(ngModel)]="editingProduct().imgURL"      placeholder="Image URL" />
+              <textarea [(ngModel)]="editingProduct().description" placeholder="Description"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn-save"   (click)="submitEdit()">Update</button>
+              <button class="btn-cancel" (click)="editingProduct.set(null)">Cancel</button>
+            </div>
+          </div>
+        }
+
+        <!-- PRODUCTS TABLE -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (product of products(); track product._id) {
+                <tr>
+                  <td><img [src]="product.imgURL" class="product-thumb" /></td>
+                  <td>{{ product.name }}</td>
+                  <td>{{ product.category }}</td>
+                  <td>EGP {{ product.price }}</td>
+                  <td class="actions">
+                    <button class="btn-edit"   (click)="startEdit(product)">Edit</button>
+                    <button class="btn-delete" (click)="deleteProduct(product._id)">Delete</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    }
+
+    <!-- ── ORDERS ── -->
+    @if (activeTab() === 'orders') {
+      <div class="section">
+        <div class="section-header">
+          <h2>Orders</h2>
+        </div>
+
+        <div class="orders-list">
+          @for (order of orders(); track order._id) {
+            <div class="order-card">
+
+              <div class="order-top">
+                <div>
+                  <p class="order-id">#{{ order._id.slice(-6).toUpperCase() }}</p>
+                  <p class="order-user">{{ order.user?.username || 'Unknown' }}</p>
+                </div>
+                <span class="badge" [ngClass]="getStatusClass(order.status)">
+                  {{ statusLabel[order.status] || order.status }}
+                </span>
+              </div>
+
+              <div class="order-items">
+                @for (item of order.items; track item._id) {
+                  <p>• {{ item.product?.name }} × {{ item.quantity }} — EGP {{ item.price }}</p>
+                }
+              </div>
+
+              <div class="order-bottom">
+                <strong>Total: EGP {{ order.totalPrice }}</strong>
+                @if (getNextStatus(order.status)) {
+                  <button class="btn-advance" (click)="advanceOrder(order)">
+                    {{ nextStatusLabel[order.status] }}
+                  </button>
+                }
+              </div>
+
+            </div>
+          }
+        </div>
+
+      </div>
+    }
+
+    <!-- ── USERS ── -->
+    @if (activeTab() === 'users') {
+      <div class="section">
+        <div class="section-header">
+          <h2>Users</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Phone</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of users(); track user._id; let i = $index) {
+                <tr>
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ user.username }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>
+                    <span class="badge" [ngClass]="user.role === 'admin' ? 'badge-approved' : 'badge-received'">
+                      {{ user.role }}
+                    </span>
+                  </td>
+                  <td>{{ user.phoneNumber || '—' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    }
+
+  </main>
+</div>

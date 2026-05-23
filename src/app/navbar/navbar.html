@@ -1,0 +1,86 @@
+<nav class="navbar" [class.scrolled]="scrolled()">
+  <div class="nav-inner">
+
+    <a class="nav-logo" routerLink="/">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="20" width="42" height="5" rx="2.5" fill="currentColor"/>
+          <path d="M12 25 L15 48 Q15.5 52 20 52 L40 52 Q44.5 52 45 48 L48 25 Z" fill="currentColor" opacity="0.9"/>
+          <path d="M50 22 Q62 22 62 32 Q62 42 50 42" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="name">Coffee Corner</span>
+        <span class="sub">Sweets & Beverages</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a routerLink="/home"     class="nav-link">Home</a>
+      <a routerLink="/menu"     class="nav-link">Menu</a>
+      <a routerLink="/featured" class="nav-link">Featured</a>
+      <a routerLink="/about"    class="nav-link">About</a>
+    </div>
+
+    <div class="nav-actions">
+
+      <!-- CART -->
+      <button class="cart-btn" routerLink="/cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        @if (cartCount() > 0) {
+          <span class="cart-badge">{{ cartCount() }}</span>
+        }
+      </button>
+
+      <!-- لو logged in -->
+      @if (isLoggedIn()) {
+        <div class="user-menu">
+          <button class="user-btn" (click)="toggleDropdown()">
+            Hello, {{ username() }}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          @if (dropdownOpen()) {
+            <div class="dropdown">
+              <button class="dropdown-item logout" (click)="logout()">
+                Logout
+              </button>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- لو مش logged in -->
+      @if (!isLoggedIn()) {
+        <a routerLink="/login" class="nav-cta">Sign In</a>
+      }
+
+    </div>
+
+    <button class="hamburger" (click)="toggleMenu()" aria-label="Toggle menu">
+      <span [class.open]="mobileMenuOpen()"></span>
+      <span [class.open]="mobileMenuOpen()"></span>
+      <span [class.open]="mobileMenuOpen()"></span>
+    </button>
+
+  </div>
+
+  @if (mobileMenuOpen()) {
+    <div class="mobile-menu">
+      <a routerLink="/menu"     class="mobile-link" (click)="mobileMenuOpen.set(false)">Menu</a>
+      <a routerLink="/featured" class="mobile-link" (click)="mobileMenuOpen.set(false)">Featured</a>
+      <a routerLink="/about"    class="mobile-link" (click)="mobileMenuOpen.set(false)">About</a>
+      @if (isLoggedIn()) {
+        <button class="mobile-cta" (click)="logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" class="mobile-cta" (click)="mobileMenuOpen.set(false)">Sign In</a>
+      }
+    </div>
+  }
+
+</nav>

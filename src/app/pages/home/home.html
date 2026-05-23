@@ -1,0 +1,358 @@
+<!-- ══════════════════════════════════════ NAVBAR ══════════════════════════════════════ -->
+<!-- <nav class="navbar" [class.scrolled]="scrolled()">
+  <div class="nav-inner">
+    <a class="nav-logo" routerLink="/home">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="20" width="42" height="5" rx="2.5" fill="currentColor"/>
+          <path d="M12 25 L15 48 Q15.5 52 20 52 L40 52 Q44.5 52 45 48 L48 25 Z" fill="currentColor" opacity="0.9"/>
+          <path d="M50 22 Q62 22 62 32 Q62 42 50 42" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span class="name">Coffee Corner</span>
+        <span class="sub">Sweets & Beverages</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#featured" class="nav-link">Featured</a>
+      <a href="#about" class="nav-link">About</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="cart-btn" (click)="addToCart()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        @if (cartCount() > 0) {
+          <span class="cart-badge">{{ cartCount() }}</span>
+        }
+      </button>
+      <a routerLink="/login" class="nav-cta">Sign In</a>
+    </div>
+
+    <button class="hamburger" (click)="toggleMenu()">
+      <span [class.open]="mobileMenuOpen()"></span>
+      <span [class.open]="mobileMenuOpen()"></span>
+      <span [class.open]="mobileMenuOpen()"></span>
+    </button>
+  </div>
+
+  @if (mobileMenuOpen()) {
+    <div class="mobile-menu">
+      <a href="#menu" class="mobile-link" (click)="mobileMenuOpen.set(false)">Menu</a>
+      <a href="#featured" class="mobile-link" (click)="mobileMenuOpen.set(false)">Featured</a>
+      <a href="#about" class="mobile-link" (click)="mobileMenuOpen.set(false)">About</a>
+      <a routerLink="/login" class="mobile-cta">Sign In</a>
+    </div>
+  }
+</nav> -->
+
+<!-- ══════════════════════════════════════ HERO ══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle hc1"></div>
+    <div class="hero-circle hc2"></div>
+    <div class="hero-circle hc3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Now open · Order online
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line1">Where every</span>
+      <span class="line2"><em>cup</em> has a</span>
+      <span class="line3">story</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Handcrafted beverages & artisan sweets, made fresh daily.<br>
+      Your corner of calm in the city.
+    </p>
+
+    <div class="hero-actions">
+      <a href="/menu" class="btn-primary">
+        Explore Menu
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">50+</span>
+        <span class="stat-lbl">Menu Items</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-lbl">Rating</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat">
+        <span class="stat-num">2k+</span>
+        <span class="stat-lbl">Happy Customers</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="cup-container">
+      <!-- Decorative SVG Cup -->
+      <svg class="big-cup" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Steam lines -->
+        <path d="M90 55 Q96 35 88 18" stroke="#C68642" stroke-width="3" stroke-linecap="round" opacity="0.5" class="steam s1"/>
+        <path d="M120 45 Q128 22 120 2" stroke="#C68642" stroke-width="3" stroke-linecap="round" opacity="0.5" class="steam s2"/>
+        <path d="M150 55 Q158 32 150 14" stroke="#C68642" stroke-width="3" stroke-linecap="round" opacity="0.5" class="steam s3"/>
+        <!-- Saucer -->
+        <ellipse cx="130" cy="288" rx="95" ry="14" fill="#4A2500" opacity="0.25"/>
+        <ellipse cx="130" cy="282" rx="80" ry="10" fill="#C68642" opacity="0.35"/>
+        <!-- Cup body -->
+        <path d="M55 90 L75 270 Q76 282 90 282 L170 282 Q184 282 185 270 L205 90 Z" fill="#1C0A00"/>
+        <!-- Cup highlight -->
+        <path d="M70 100 L86 255 Q87 265 97 265 L115 265" stroke="#C68642" stroke-width="1.5" fill="none" opacity="0.3"/>
+        <!-- Liquid top -->
+        <ellipse cx="130" cy="90" rx="75" ry="16" fill="#4A2500"/>
+        <ellipse cx="130" cy="88" rx="72" ry="13" fill="#6B3A1F"/>
+        <!-- Foam swirl -->
+        <ellipse cx="130" cy="87" rx="55" ry="9" fill="#C68642" opacity="0.6"/>
+        <path d="M100 85 Q115 80 130 85 Q145 90 160 85" stroke="#E8C99A" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <!-- Handle -->
+        <path d="M205 130 Q240 130 240 165 Q240 200 205 200" stroke="#4A2500" stroke-width="16" fill="none" stroke-linecap="round"/>
+        <path d="M205 130 Q232 130 232 165 Q232 200 205 200" stroke="#C68642" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4"/>
+        <!-- Rim -->
+        <ellipse cx="130" cy="90" rx="75" ry="16" stroke="#C68642" stroke-width="2" fill="none" opacity="0.5"/>
+        <!-- Cup top rim fill -->
+        <rect x="55" y="82" width="150" height="18" rx="4" fill="#1C0A00" opacity="0.3"/>
+      </svg>
+
+      <!-- Floating badges around cup -->
+      <div class="float-badge fb1">
+        <span>☕</span>
+        <span>Artisan Roast</span>
+      </div>
+      <div class="float-badge fb2">
+        <span>🍰</span>
+        <span>Fresh Daily</span>
+      </div>
+      <div class="float-badge fb3">
+        <span>⭐</span>
+        <span>Premium Quality</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ MARQUEE ══════════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    @for (item of [1,2,3]; track item) {
+      <span>☕ Espresso</span>
+      <span class="dot">✦</span>
+      <span>🍰 Pastries</span>
+      <span class="dot">✦</span>
+      <span>🧊 Cold Brew</span>
+      <span class="dot">✦</span>
+      <span>🍫 Chocolate</span>
+      <span class="dot">✦</span>
+      <span>🥐 Croissants</span>
+      <span class="dot">✦</span>
+      <span>🍵 Matcha</span>
+      <span class="dot">✦</span>
+      <span>🍮 Crème Brûlée</span>
+      <span class="dot">✦</span>
+      <span>🧇 Waffles</span>
+      <span class="dot">✦</span>
+    }
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ FEATURED ══════════════════════════════════════ -->
+<section class="featured-section" id="featured">
+  <div class="section-header">
+    <span class="section-eyebrow">Hand-picked for you</span>
+    <h2>Today's <em>Favorites</em></h2>
+  </div>
+
+  <div class="featured-grid">
+    @for (product of featuredProducts; track product.id; let i = $index) {
+      <div class="feat-card" [class.large]="i === 0">
+        <div class="feat-card-bg"></div>
+        <div class="feat-emoji">{{ product.emoji }}</div>
+        <div class="feat-tag">{{ product.tag }}</div>
+        <div class="feat-body">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.desc }}</p>
+          <div class="feat-footer">
+            <span class="feat-price">EGP {{ product.price }}</span>
+            <button class="add-btn" (click)="addToCart()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              Add
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ MENU ══════════════════════════════════════ -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <span class="section-eyebrow">What we offer</span>
+    <h2>Our <em>Menu</em></h2>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="category-filter">
+    @for (cat of categories; track cat.key) {
+      <button
+        class="cat-btn"
+        [class.active]="activeCategory() === cat.key"
+        (click)="setCategory(cat.key)"
+      >
+        <span class="cat-icon">{{ cat.icon }}</span>
+        {{ cat.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-grid">
+    @for (product of filteredProducts; track product.id) {
+      <div class="product-card">
+        <div class="product-emoji-wrap">
+          <span class="product-emoji">{{ product.emoji }}</span>
+        </div>
+        <div class="product-tag">{{ product.tag }}</div>
+        <div class="product-body">
+          <h4>{{ product.name }}</h4>
+          <p>{{ product.desc }}</p>
+        </div>
+        <div class="product-footer">
+          <span class="product-price">EGP {{ product.price }}</span>
+          <button class="add-btn-sm" (click)="addToCart()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ ABOUT ══════════════════════════════════════ -->
+<section class="about-section" id="about">
+  <div class="about-visual">
+    <div class="about-img-wrap">
+      <div class="about-img-inner">
+        <div class="about-pattern"></div>
+        <div class="about-emoji-stack">
+          <span>☕</span>
+          <span>🍰</span>
+          <span>🍫</span>
+          <span>🧇</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-stat-float">
+      <span class="asf-num">5+</span>
+      <span class="asf-lbl">Years of<br>Excellence</span>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <span class="section-eyebrow">Our story</span>
+    <h2>Crafted with <em>passion</em>,<br>served with love</h2>
+    <p>
+      Coffee Corner was born from a simple belief — that a great cup of coffee and
+      a perfect pastry can turn any ordinary moment into something worth remembering.
+    </p>
+    <p>
+      Every item on our menu is crafted in-house, using ethically sourced beans and
+      locally grown ingredients. From our slow-roasted espresso to our signature
+      crème brûlée tart, we put our heart into every single detail.
+    </p>
+
+    <div class="about-values">
+      <div class="value-item">
+        <div class="value-icon">🌱</div>
+        <div>
+          <strong>Ethically Sourced</strong>
+          <span>Direct trade beans, local farms</span>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">👨‍🍳</div>
+        <div>
+          <strong>Made Fresh Daily</strong>
+          <span>Baked every morning at 6 AM</span>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">💛</div>
+        <div>
+          <strong>Made with Love</strong>
+          <span>Every cup, every bite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ CTA BANNER ══════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <div class="cta-circle cc1"></div>
+    <div class="cta-circle cc2"></div>
+  </div>
+  <div class="cta-content">
+    <h2>Ready to order?</h2>
+    <p>Create an account and enjoy exclusive member deals, loyalty points & free delivery on your first order.</p>
+    <div class="cta-btns">
+      <a routerLink="/signup" class="btn-primary">Get Started — It's Free</a>
+      <a routerLink="/login" class="btn-ghost-light">Sign In</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ FOOTER ══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo-icon small">
+        <svg viewBox="0 0 60 60" fill="none">
+          <rect x="8" y="20" width="42" height="5" rx="2.5" fill="currentColor"/>
+          <path d="M12 25 L15 48 Q15.5 52 20 52 L40 52 Q44.5 52 45 48 L48 25 Z" fill="currentColor" opacity="0.9"/>
+          <path d="M50 22 Q62 22 62 32 Q62 42 50 42" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p>Coffee Corner — Where every cup tells a story.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a routerLink="/login">Sign In</a>
+      <a routerLink="/signup">Register</a>
+    </div>
+    <div class="footer-copy">© 2025 Coffee Corner. All rights reserved.</div>
+  </div>
+</footer>

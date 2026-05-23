@@ -1,0 +1,100 @@
+<section class="tracking-page">
+
+  <div class="tracking-header">
+    <h2>My Orders</h2>
+    <p>Track your current and past orders</p>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loader"></div>
+    <span>Loading your orders...</span>
+  </div>
+
+  <!-- Error -->
+  <div class="error-state" *ngIf="errorMessage && !isLoading">
+    ⚠️ {{ errorMessage }}
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && !errorMessage && orders.length === 0">
+    <div class="empty-icon">🛍️</div>
+    <h3>No orders yet</h3>
+    <p>Looks like you haven't placed an order. Let's fix that!</p>
+    <button class="btn-primary" (click)="goToMenu()">Explore Menu →</button>
+  </div>
+
+  <!-- Orders List -->
+  <div class="orders-list" *ngIf="!isLoading && orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders">
+
+      <!-- Order Card Header -->
+      <div class="order-card-header">
+        <div class="order-meta">
+          <span class="order-id">#{{ order._id | slice:0:8 }}...</span>
+          <span class="order-date">{{ order.createdAt | date:'MMM d, y · h:mm a' }}</span>
+        </div>
+        <div class="order-badges">
+          <span class="badge payment-badge" [class.paid]="order.paymentStatus === 'paid'">
+            {{ order.paymentStatus === 'paid' ? '✓ Paid' : '⏳ Pending' }}
+          </span>
+          <span class="badge method-badge">
+            {{ order.paymentMethod === 'cash' ? '💵 Cash' : '💳 Card ···' + order.cardLastFour }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Status Stepper -->
+      <div class="status-stepper">
+        <div
+          class="step"
+          *ngFor="let step of steps; let i = index"
+          [class.completed]="i <= getStepIndex(order.status)"
+          [class.active]="i === getStepIndex(order.status)"
+        >
+          <div class="step-circle">
+            <span *ngIf="i <= getStepIndex(order.status)">{{ stepIcons[step] }}</span>
+            <span *ngIf="i > getStepIndex(order.status)" class="step-num">{{ i + 1 }}</span>
+          </div>
+          <div class="step-line" *ngIf="i < steps.length - 1"></div>
+          <span class="step-label">{{ stepLabels[step] }}</span>
+        </div>
+      </div>
+
+      <!-- Order Items -->
+      <div class="order-items">
+        <div class="order-item" *ngFor="let item of order.items">
+          <img
+            *ngIf="item.product?.image"
+            [src]="item.product.image"
+            [alt]="item.product.name"
+            class="item-img"
+          />
+          <div class="item-icon" *ngIf="!item.product?.image">☕</div>
+          <div class="item-details">
+            <span class="item-name">{{ item.product?.name || 'Product' }}</span>
+            <span class="item-qty">x{{ item.quantity }}</span>
+          </div>
+          <span class="item-total">EGP {{ item.total }}</span>
+        </div>
+      </div>
+
+      <!-- Order Footer -->
+      <div class="order-card-footer">
+        <div class="total-price">
+          Total: <strong>EGP {{ order.totalPrice }}</strong>
+        </div>
+        <button
+          class="cancel-btn"
+          *ngIf="canCancel(order)"
+          [disabled]="cancellingId === order._id"
+          (click)="cancelOrder(order._id)"
+        >
+          {{ cancellingId === order._id ? 'Cancelling...' : 'Cancel Order' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</section>

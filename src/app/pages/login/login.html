@@ -1,0 +1,154 @@
+<div class="page-wrapper">
+  <!-- Left Panel - Branding -->
+  <div class="brand-panel">
+    <div class="brand-content">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 20 Q10 10 20 10 L44 10 Q50 10 50 16 L50 20 Z" fill="currentColor" opacity="0.3"/>
+            <rect x="8" y="20" width="42" height="5" rx="2.5" fill="currentColor"/>
+            <path d="M12 25 L15 48 Q15.5 52 20 52 L40 52 Q44.5 52 45 48 L48 25 Z" fill="currentColor" opacity="0.85"/>
+            <path d="M50 22 Q62 22 62 32 Q62 42 50 42" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="30" cy="14" rx="5" ry="4" fill="currentColor" opacity="0.5"/>
+            <!-- Steam -->
+            <path d="M22 6 Q24 2 22 -2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <path d="M30 4 Q32 0 30 -4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <path d="M38 6 Q40 2 38 -2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">Coffee Corner</span>
+          <span class="brand-tagline">Sweets & Beverages</span>
+        </div>
+      </div>
+
+      <div class="brand-headline">
+        <h1>Every sip<br>tells a story</h1>
+        <p>Handcrafted drinks & premium sweets, delivered with warmth.</p>
+      </div>
+
+      <div class="floating-cards">
+        <div class="card-item card-1">
+          <span class="card-emoji">☕</span>
+          <span>Signature Lattes</span>
+        </div>
+        <div class="card-item card-2">
+          <span class="card-emoji">🍰</span>
+          <span>French Pastries</span>
+        </div>
+        <div class="card-item card-3">
+          <span class="card-emoji">🍫</span>
+          <span>Belgian Chocolate</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-bg-circles">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+    </div>
+  </div>
+
+  <!-- Right Panel - Form -->
+  <div class="form-panel">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Welcome back</h2>
+        <p>Sign in to your Coffee Corner account</p>
+      </div>
+
+      @if (errorMsg()) {
+        <div class="alert-error">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="16" r="1" fill="currentColor"/>
+          </svg>
+          {{ errorMsg() }}
+        </div>
+      }
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Email -->
+        <div class="field-group" [class.has-error]="email.invalid && email.touched">
+          <label for="email">Email Address</label>
+          <div class="input-wrap">
+            <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M2 7l10 7 10-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+          </div>
+          @if (email.touched && email.errors?.['required']) {
+            <span class="field-error">Email is required</span>
+          } @else if (email.touched && email.errors?.['email']) {
+            <span class="field-error">Please enter a valid email</span>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="field-group" [class.has-error]="password.invalid && password.touched">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 11V7a4 4 0 018 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+            />
+            <button type="button" class="toggle-pw" (click)="togglePassword()">
+              @if (showPassword()) {
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              } @else {
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              }
+            </button>
+          </div>
+          @if (password.touched && password.errors?.['required']) {
+            <span class="field-error">Password is required</span>
+          } @else if (password.touched && password.errors?.['minlength']) {
+            <span class="field-error">Password must be at least 6 characters</span>
+          }
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-submit" [disabled]="isLoading()">
+          @if (isLoading()) {
+            <span class="spinner"></span>
+            <span>Signing in...</span>
+          } @else {
+            <span>Sign In</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          }
+        </button>
+
+      </form>
+
+      <div class="form-footer">
+        <p>Don't have an account? <a routerLink="/signup">Create one</a></p>
+      </div>
+    </div>
+  </div>
+</div>

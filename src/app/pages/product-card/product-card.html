@@ -1,0 +1,22 @@
+    <div class="card" [routerLink]="['/menu', product.slug]">
+      <div class="card-img-wrap">
+        <img
+          [src]="imgSrc"
+          [alt]="product.name"
+          (error)="onImgError()"
+          class="card-img"
+        />
+        @if (badge) {
+          <span class="badge" [class]="'badge-' + badgeType">{{ badge }}</span>
+        }
+      </div>
+      <div class="card-body">
+        <!-- <p class="card-cat">{{ product.category?.name }}</p> -->
+        <h3 class="card-name">{{ product.name }}</h3>
+        <p class="card-desc">{{ product.description }}</p>
+        <div class="card-footer">
+          <span class="price">EGP {{ product.price }}</span>
+          <button class="add-btn" (click)="addToCart($event)">+ Add</button>
+        </div>
+      </div>
+    </div>

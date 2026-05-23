@@ -1,0 +1,11 @@
+{
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "featured": "Featured",
+    "about": "About",
+    "signIn": "Sign In",
+    "logout": "Logout",
+    "hello": "Hello"
+  }
+}

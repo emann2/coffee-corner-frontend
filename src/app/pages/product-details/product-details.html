@@ -1,0 +1,37 @@
+    <div class="detail-page">
+      <a class="back-link" routerLink="/menu">← Back to Menu</a>
+
+      @if (loading()) {
+        <div class="skeleton-wrap">
+          <div class="skeleton img-skeleton"></div>
+          <div class="skeleton-info">
+            <div class="skeleton line short"></div>
+            <div class="skeleton line long"></div>
+            <div class="skeleton line medium"></div>
+          </div>
+        </div>
+      } @else if (product()) {
+        <div class="detail-wrap">
+          <div class="detail-img-col">
+            <img [src]="imgSrc()" [alt]="product()!.name" class="detail-img" (error)="onImgError()" />
+          </div>
+          <div class="detail-info-col">
+            <!-- <span class="detail-cat">{{ product()!.category?.name }}</span> -->
+            <h1 class="detail-name">{{ product()!.name }}</h1>
+            <p class="detail-desc">{{ product()!.description }}</p>
+            <div class="detail-price">EGP {{ product()!.price }}</div>
+            <!-- <div class="stock-info" [class.low]="product()!.stock < 10">
+              {{ product()!.stock > 0 ? product()!.stock + ' items available' : 'Out of stock' }}
+            </div>
+            <button class="add-btn" [disabled]="product()!.stock === 0" (click)="addToCart()">
+              + Add to Cart
+            </button> -->
+          </div>
+        </div>
+      } @else {
+        <div class="not-found">
+          <h2>المنتج غير موجود ☕</h2>
+          <a routerLink="/menu">عودة للمنيو</a>
+        </div>
+      }
+    </div>

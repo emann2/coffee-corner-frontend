@@ -1,0 +1,345 @@
+<div class="menu-page">
+
+  <!-- ═══════════════════════════════════════════
+       SCROLLING CATEGORY STRIP
+  ════════════════════════════════════════════ -->
+  <div class="cat-strip" style="margin-top: 70px; position: relative;">
+    <div class="cat-strip-inner">
+      <span class="strip-item">☕ Espresso</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">🧁 Pastries</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">🧊 Cold Brew</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">🍫 Chocolate</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">🥐 Croissants</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">🍵 Matcha</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">🍮 Crème Brûlée</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">🧇 Waffles</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">☕ Espresso</span>
+      <span class="strip-divider">·</span>
+      <span class="strip-item">🧁 Pastries</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       TODAY'S FAVORITES SECTION
+  ════════════════════════════════════════════ -->
+  <section class="favorites-section">
+    <p class="section-label">HAND-PICKED FOR YOU</p>
+    <h2 class="section-title">Today's <em>Favorites</em></h2>
+
+    <!-- LOADING SKELETON -->
+    @if (loading()) {
+      <div class="favorites-grid">
+        <div class="skeleton-card tall"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    }
+
+    <!-- FAVORITES GRID -->
+    @if (!loading() && featuredProducts().length > 0) {
+      <div class="favorites-grid">
+
+        <!-- CARD 1 — large (spans 2 rows) -->
+        <div class="fav-card fav-card--large dark"
+             [routerLink]="['/menu', featuredProducts()[0].slug]">
+          <div class="fav-card__img-wrap">
+            <img [src]="getImg(featuredProducts()[0])"
+                 [alt]="featuredProducts()[0].name"
+                 class="fav-card__img"
+                 (error)="onImgError($event)" />
+          </div>
+          <div class="fav-card__body">
+            <span class="fav-badge fav-badge--gold">BEST SELLER</span>
+            <h3 class="fav-card__name">{{ featuredProducts()[0].name }}</h3>
+            <p class="fav-card__desc">{{ featuredProducts()[0].description }}</p>
+            <div class="fav-card__footer">
+              <span class="fav-price">EGP {{ featuredProducts()[0].price }}</span>
+              <button class="fav-add-btn" (click)="addToCart($event, featuredProducts()[0])">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        @if (featuredProducts()[1]) {
+          <div class="fav-card fav-card--small light"
+               [routerLink]="['/menu', featuredProducts()[1].slug]">
+            <div class="fav-card__img-wrap small">
+              <img [src]="getImg(featuredProducts()[1])"
+                   [alt]="featuredProducts()[1].name"
+                   class="fav-card__img"
+                   (error)="onImgError($event)" />
+            </div>
+            <div class="fav-card__body">
+              <span class="fav-badge fav-badge--pink">STAFF PICK</span>
+              <h3 class="fav-card__name dark-text">{{ featuredProducts()[1].name }}</h3>
+              <p class="fav-card__desc muted">{{ featuredProducts()[1].description }}</p>
+              <div class="fav-card__footer">
+                <span class="fav-price dark-text">EGP {{ featuredProducts()[1].price }}</span>
+                <button class="fav-add-btn outlined" (click)="addToCart($event, featuredProducts()[1])">+ Add</button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- CARD 3 -->
+        @if (featuredProducts()[2]) {
+          <div class="fav-card fav-card--small light"
+               [routerLink]="['/menu', featuredProducts()[2].slug]">
+            <div class="fav-card__img-wrap small">
+              <img [src]="getImg(featuredProducts()[2])"
+                   [alt]="featuredProducts()[2].name"
+                   class="fav-card__img"
+                   (error)="onImgError($event)" />
+            </div>
+            <div class="fav-card__body">
+              <span class="fav-badge fav-badge--blue">SUMMER HIT</span>
+              <h3 class="fav-card__name dark-text">{{ featuredProducts()[2].name }}</h3>
+              <p class="fav-card__desc muted">{{ featuredProducts()[2].description }}</p>
+              <div class="fav-card__footer">
+                <span class="fav-price dark-text">EGP {{ featuredProducts()[2].price }}</span>
+                <button class="fav-add-btn outlined" (click)="addToCart($event, featuredProducts()[2])">+ Add</button>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- CARD 4 -->
+        @if (featuredProducts()[3]) {
+          <div class="fav-card fav-card--small light"
+               [routerLink]="['/menu', featuredProducts()[3].slug]">
+            <div class="fav-card__img-wrap small">
+              <img [src]="getImg(featuredProducts()[3])"
+                   [alt]="featuredProducts()[3].name"
+                   class="fav-card__img"
+                   (error)="onImgError($event)" />
+            </div>
+            <div class="fav-card__body">
+              <span class="fav-badge fav-badge--green">CHEF'S CHOICE</span>
+              <h3 class="fav-card__name dark-text">{{ featuredProducts()[3].name }}</h3>
+              <p class="fav-card__desc muted">{{ featuredProducts()[3].description }}</p>
+              <div class="fav-card__footer">
+                <span class="fav-price dark-text">EGP {{ featuredProducts()[3].price }}</span>
+                <button class="fav-add-btn outlined" (click)="addToCart($event, featuredProducts()[3])">+ Add</button>
+              </div>
+            </div>
+          </div>
+        }
+
+      </div>
+    }
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       OUR MENU SECTION
+  ════════════════════════════════════════════ -->
+  <section class="menu-section">
+    <p class="section-label">WHAT WE OFFER</p>
+    <h2 class="section-title">Our <em>Menu</em></h2>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+      @for (cat of categories; track cat.id) {
+        <button
+          class="tab-btn"
+          [class.active]="activeCategory() === cat.id"
+          (click)="setCategory(cat.id)"
+        >
+          <span class="tab-icon">{{ cat.icon }}</span>
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <!-- LOADING SKELETON GRID -->
+    @if (loading()) {
+      <div class="products-grid">
+        @for (i of [1,2,3,4,5,6,7,8]; track i) {
+          <div class="skeleton-card"></div>
+        }
+      </div>
+    }
+
+    <!-- EMPTY STATE -->
+    @if (!loading() && filteredProducts().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">☕</div>
+        <h3>No items in this category yet</h3>
+        <p>Check back soon — we're always adding new items!</p>
+        <button class="tab-btn active" (click)="setCategory('all')">View All Items</button>
+      </div>
+    }
+
+    <!-- PRODUCTS GRID -->
+    @if (!loading() && filteredProducts().length > 0) {
+      <div class="products-grid">
+        @for (product of paginatedProducts(); track product._id) {
+          <div class="product-card" [routerLink]="['/menu', product.slug]">
+
+            <!-- BADGE -->
+            @if (getProductBadge(product)) {
+              <span class="prod-badge" [ngClass]="getBadgeClass(product)">
+                {{ getProductBadge(product) }}
+              </span>
+            }
+
+            <!-- IMAGE -->
+            <div class="prod-img-wrap">
+              <img
+                [src]="getImg(product)"
+                [alt]="product.name"
+                class="prod-img"
+                loading="lazy"
+                (error)="onImgError($event)"
+              />
+            </div>
+
+            <!-- BODY -->
+            <div class="prod-body">
+              <!-- <p class="prod-cat">{{ product.category?.name }}</p> -->
+              <h3 class="prod-name">{{ product.name }}</h3>
+              <p class="prod-desc">{{ product.description }}</p>
+
+              <div class="prod-footer">
+                <span class="prod-price">EGP {{ product.price }}</span>
+                <button
+                  class="prod-add-btn"
+                  (click)="addToCart($event, product)"
+                >
+                +
+                </button>
+              </div>
+            </div>
+
+          </div>
+        }
+      </div>
+    }
+
+    <!-- PAGINATION -->
+    @if (!loading() && totalPages() > 1) {
+      <div class="pagination">
+        <button
+          class="pag-btn pag-arrow"
+          [disabled]="currentPage() === 1"
+          (click)="goToPage(currentPage() - 1)"
+          aria-label="Previous page"
+        >
+          ←
+        </button>
+
+        @for (p of pageNumbers(); track p) {
+          <button
+            class="pag-btn"
+            [class.active]="currentPage() === p"
+            (click)="goToPage(p)"
+          >
+            {{ p }}
+          </button>
+        }
+
+        <button
+          class="pag-btn pag-arrow"
+          [disabled]="currentPage() === totalPages()"
+          (click)="goToPage(currentPage() + 1)"
+          aria-label="Next page"
+        >
+          →
+        </button>
+      </div>
+    }
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       OUR STORY SECTION
+  ════════════════════════════════════════════ -->
+  <section class="story-section">
+
+    <!-- IMAGE COLLAGE -->
+    <div class="story-img-col">
+      <div class="story-img-grid">
+        <div class="story-img si-1"></div>
+        <div class="story-img si-2"></div>
+        <div class="story-img si-3"></div>
+        <div class="story-img si-4"></div>
+      </div>
+      <div class="exp-badge">
+        <span class="exp-number">5+</span>
+        <span class="exp-text">Years of Experience</span>
+      </div>
+    </div>
+
+    <!-- TEXT -->
+    <div class="story-text-col">
+      <p class="section-label" style="text-align:left">Our story</p>
+      <h2 class="story-title">
+        Crafted with <em>passion</em>,<br />served with love
+      </h2>
+      <p class="story-body">
+        Coffee Corner was born from a simple belief — that a great cup of coffee
+        and a perfect pastry can turn any ordinary moment into something worth
+        remembering.
+      </p>
+      <p class="story-body">
+        Every item on our menu is crafted in-house, using ethically sourced beans
+        and locally grown ingredients. From our slow-roasted espresso to our
+        signature crème brûlée tart, we put our heart into every single detail.
+      </p>
+
+      <ul class="story-list">
+        <li class="story-list-item">
+          <div class="story-icon-wrap teal">🤝</div>
+          <div>
+            <strong>Ethically Sourced</strong>
+            <p>Direct trade beans, local farms.</p>
+          </div>
+        </li>
+        <li class="story-list-item">
+          <div class="story-icon-wrap amber">🥐</div>
+          <div>
+            <strong>Made Fresh Daily</strong>
+            <p>Baked every morning at 6AM.</p>
+          </div>
+        </li>
+        <li class="story-list-item">
+          <div class="story-icon-wrap rose">❤️</div>
+          <div>
+            <strong>Made with Love</strong>
+            <p>Every cup, every bite.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       CTA BANNER
+  ════════════════════════════════════════════ -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2 class="cta-title">Ready to order?</h2>
+      <p class="cta-body">
+        Create an account and enjoy exclusive member deals, loyalty points
+        &amp; free delivery on your first order.
+      </p>
+      <button class="btn-cta" routerLink="/auth/register">
+        Get Started — It's Free
+      </button>
+    </div>
+  </section>
+
+</div>
